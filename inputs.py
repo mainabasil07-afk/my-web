@@ -1,0 +1,7 @@
+name = input("What is your name?")
+school = input("Where do you study?")
+course = input("What are you pursuing?")
+age = input("How old are you?")
+print("Hello", name,)
+print("You are", age, "years old pursuing", course, "at", school,)
+print("Welcome to python.")
