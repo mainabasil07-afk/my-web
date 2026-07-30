@@ -1,0 +1,989 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>For Someone Special ❤️</title>
+
+<style>
+
+/* ================================
+   RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    font-family: "Georgia", "Times New Roman", serif;
+    color: white;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255, 93, 143, 0.35), transparent 30%),
+        radial-gradient(circle at 80% 80%, rgba(184, 78, 255, 0.3), transparent 30%),
+        linear-gradient(135deg, #18000e, #3b0928, #160014);
+
+    position: relative;
+}
+
+/* ================================
+   BACKGROUND GLOW
+================================ */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, transparent 20%, rgba(0,0,0,0.45) 100%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* ================================
+   FLOATING PARTICLES
+================================ */
+
+.particle {
+    position: fixed;
+    bottom: -50px;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatUp linear infinite;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+
+    0% {
+        transform: translateY(0) scale(0.5) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.8;
+    }
+
+    80% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translateY(-110vh) scale(1.3) rotate(360deg);
+        opacity: 0;
+    }
+
+}
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px 20px;
+}
+
+/* ================================
+   CARD
+================================ */
+
+.card {
+    width: 100%;
+    max-width: 620px;
+
+    padding: 60px 40px;
+
+    text-align: center;
+
+    background: rgba(255, 255, 255, 0.07);
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    border-radius: 35px;
+
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+
+    box-shadow:
+        0 30px 80px rgba(0,0,0,0.5),
+        inset 0 0 30px rgba(255,255,255,0.03);
+
+    animation: cardAppear 1.5s ease;
+}
+
+@keyframes cardAppear {
+
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+/* ================================
+   OPENING
+================================ */
+
+#opening {
+    display: block;
+}
+
+.crown {
+    font-size: 35px;
+    margin-bottom: 15px;
+    animation: glow 2s infinite alternate;
+}
+
+@keyframes glow {
+
+    from {
+        filter: drop-shadow(0 0 5px rgba(255,255,255,0.3));
+    }
+
+    to {
+        filter: drop-shadow(0 0 20px rgba(255,100,180,0.9));
+    }
+
+}
+
+.small-title {
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    color: #f8c5dc;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 60px);
+    line-height: 1.1;
+    margin-bottom: 20px;
+
+    background: linear-gradient(
+        90deg,
+        #fff,
+        #ffc0d9,
+        #fff
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    animation: shimmer 4s infinite;
+}
+
+@keyframes shimmer {
+
+    0% {
+        background-position: 0%;
+    }
+
+    100% {
+        background-position: 200%;
+    }
+
+}
+
+.subtitle {
+    font-size: 17px;
+    line-height: 1.7;
+    color: #e9cbd8;
+    margin-bottom: 35px;
+}
+
+/* ================================
+   INPUT
+================================ */
+
+input {
+    width: 100%;
+
+    padding: 18px 25px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    outline: none;
+
+    text-align: center;
+
+    font-size: 17px;
+
+    color: white;
+
+    background: rgba(255,255,255,0.08);
+
+    transition: 0.4s;
+}
+
+input::placeholder {
+    color: #d5aebe;
+}
+
+input:focus {
+    border-color: #ff82b4;
+
+    box-shadow:
+        0 0 20px rgba(255,100,170,0.3);
+
+    transform: scale(1.02);
+}
+
+/* ================================
+   BUTTON
+================================ */
+
+.main-btn {
+    margin-top: 18px;
+
+    width: 100%;
+
+    padding: 18px;
+
+    border: none;
+
+    border-radius: 50px;
+
+    color: white;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    letter-spacing: 1px;
+
+    cursor: pointer;
+
+    background:
+        linear-gradient(
+            135deg,
+            #ff4f91,
+            #9d2670
+        );
+
+    box-shadow:
+        0 15px 35px rgba(255,50,140,0.3);
+
+    transition: 0.4s;
+}
+
+.main-btn:hover {
+    transform: translateY(-4px) scale(1.02);
+
+    box-shadow:
+        0 20px 45px rgba(255,50,140,0.5);
+}
+
+/* ================================
+   STAGES
+================================ */
+
+.stage {
+    display: none;
+
+    animation: stageReveal 1.2s ease;
+}
+
+@keyframes stageReveal {
+
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+}
+
+.stage-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+
+    animation:
+        heartbeat 2s infinite;
+}
+
+@keyframes heartbeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
+
+}
+
+.stage h2 {
+    font-size: clamp(30px, 6vw, 48px);
+
+    margin-bottom: 25px;
+
+    color: #ffd1e3;
+}
+
+.message {
+    font-size: 18px;
+
+    line-height: 2;
+
+    color: #f3dce6;
+
+    margin-bottom: 25px;
+}
+
+.highlight {
+    color: #ff9bc3;
+
+    font-style: italic;
+
+    font-size: 21px;
+}
+
+/* ================================
+   NAME
+================================ */
+
+#herName {
+    color: #ff9bc3;
+
+    text-shadow:
+        0 0 20px rgba(255,80,150,0.7);
+}
+
+/* ================================
+   STAGE BUTTON
+================================ */
+
+.next-btn {
+    margin-top: 20px;
+
+    padding: 15px 35px;
+
+    border-radius: 50px;
+
+    border: 1px solid rgba(255,255,255,0.25);
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    cursor: pointer;
+
+    font-size: 15px;
+
+    transition: 0.4s;
+}
+
+.next-btn:hover {
+    background: rgba(255,100,170,0.25);
+
+    transform: translateY(-3px);
+}
+
+/* ================================
+   FINAL STAGE
+================================ */
+
+#finalStage {
+    display: none;
+}
+
+.final-title {
+    font-size: clamp(38px, 8vw, 65px);
+
+    color: #fff;
+
+    margin-bottom: 20px;
+
+    text-shadow:
+        0 0 20px rgba(255,100,180,0.6);
+}
+
+.final-message {
+    font-size: 20px;
+
+    line-height: 2;
+
+    color: #f6dce8;
+}
+
+.signature {
+    margin-top: 35px;
+
+    font-size: 18px;
+
+    color: #ffabc9;
+
+    font-style: italic;
+}
+
+/* ================================
+   MUSIC BUTTON
+================================ */
+
+.music-control {
+    position: fixed;
+
+    top: 20px;
+
+    right: 20px;
+
+    z-index: 20;
+
+    width: 50px;
+
+    height: 50px;
+
+    border-radius: 50%;
+
+    border: 1px solid rgba(255,255,255,0.2);
+
+    background: rgba(255,255,255,0.1);
+
+    color: white;
+
+    cursor: pointer;
+
+    backdrop-filter: blur(10px);
+
+    font-size: 20px;
+}
+
+/* ================================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .container {
+        padding: 20px 12px;
+    }
+
+    .card {
+        padding: 45px 25px;
+        border-radius: 28px;
+    }
+
+    .message {
+        font-size: 16px;
+        line-height: 1.9;
+    }
+
+    .final-message {
+        font-size: 17px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================================
+     MUSIC
+================================ -->
+
+<audio id="music" loop>
+    <source src="romantic-song.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-control" onclick="toggleMusic()" id="musicButton">
+    🔇
+</button>
+
+
+<!-- ================================
+     FLOATING PARTICLES
+================================ -->
+
+<div class="particle" style="left:5%; animation-duration:12s;">♡</div>
+<div class="particle" style="left:15%; animation-duration:15s;">♥</div>
+<div class="particle" style="left:25%; animation-duration:10s;">✦</div>
+<div class="particle" style="left:40%; animation-duration:14s;">♡</div>
+<div class="particle" style="left:55%; animation-duration:11s;">♥</div>
+<div class="particle" style="left:70%; animation-duration:16s;">✦</div>
+<div class="particle" style="left:85%; animation-duration:13s;">♡</div>
+<div class="particle" style="left:95%; animation-duration:10s;">♥</div>
+
+
+<!-- ================================
+     MAIN
+================================ -->
+
+<div class="container">
+
+<div class="card">
+
+
+<!-- ================================
+     OPENING
+================================ -->
+
+<div id="opening">
+
+    <div class="crown">♕</div>
+
+    <div class="small-title">
+        A little surprise for someone extraordinary
+    </div>
+
+    <h1>
+        Happy Girlfriend's Day
+    </h1>
+
+    <p class="subtitle">
+        There is someone who makes the world a little softer,
+        a little warmer, and infinitely more beautiful.
+        Maybe that's you. ❤️
+    </p>
+
+    <input
+        type="text"
+        id="nameInput"
+        placeholder="Enter your beautiful name..."
+        autocomplete="off"
+    >
+
+    <button class="main-btn" onclick="startExperience()">
+        ✨ Open Your Surprise ✨
+    </button>
+
+</div>
+
+
+<!-- ================================
+     STAGE 1
+================================ -->
+
+<div class="stage" id="stage1">
+
+    <div class="stage-icon">🌹</div>
+
+    <h2>
+        For You, <span id="herName"></span>
+    </h2>
+
+    <p class="message">
+        Before anything else, I want you to know something...
+        <br><br>
+
+        You are not just another person in this world.
+
+        You are the kind of person whose presence can turn
+        an ordinary moment into something unforgettable.
+    </p>
+
+    <p class="highlight">
+        And today, I just wanted to remind you how incredibly special you are.
+    </p>
+
+    <button class="next-btn" onclick="nextStage(2)">
+        There's More... 💕
+    </button>
+
+</div>
+
+
+<!-- ================================
+     STAGE 2
+================================ -->
+
+<div class="stage" id="stage2">
+
+    <div class="stage-icon">💎</div>
+
+    <h2>
+        You Are Rare
+    </h2>
+
+    <p class="message">
+
+        There are beautiful people...
+
+        And then there are people who make everything
+        around them feel beautiful too.
+
+        <br><br>
+
+        You have that kind of magic.
+
+        The kind that stays in someone's thoughts
+        long after you've said goodbye.
+
+    </p>
+
+    <p class="highlight">
+        If beauty had a name, I think it would sound a little like yours. ❤️
+    </p>
+
+    <button class="next-btn" onclick="nextStage(3)">
+        Wait... There's Still More ✨
+    </button>
+
+</div>
+
+
+<!-- ================================
+     STAGE 3
+================================ -->
+
+<div class="stage" id="stage3">
+
+    <div class="stage-icon">💋</div>
+
+    <h2>
+        A Little Secret...
+    </h2>
+
+    <p class="message">
+
+        If I could give you one thing today,
+
+        I would give you the ability to see yourself
+        through my eyes.
+
+        <br><br>
+
+        Maybe then you would understand why your smile
+        is dangerous...
+
+        why your presence is addictive...
+
+        and why sometimes,
+        just the thought of you is enough to make
+        an ordinary day feel completely different.
+
+    </p>
+
+    <p class="highlight">
+        Some people are unforgettable by accident.
+        You? I don't think you ever had a chance. ❤️
+    </p>
+
+    <button class="next-btn" onclick="nextStage(4)">
+        One Last Thing... 🌙
+    </button>
+
+</div>
+
+
+<!-- ================================
+     STAGE 4
+================================ -->
+
+<div class="stage" id="stage4">
+
+    <div class="stage-icon">🌙</div>
+
+    <h2>
+        If You Ever Forget...
+    </h2>
+
+    <p class="message">
+
+        On the days when you don't feel beautiful...
+
+        remember this.
+
+        <br><br>
+
+        Somewhere in this world,
+        there is a version of you that someone
+        is incredibly grateful to have met.
+
+        Someone who thinks your laugh is beautiful.
+
+        Your eyes are captivating.
+
+        Your heart is precious.
+
+        And your existence...
+
+        is something worth celebrating.
+
+    </p>
+
+    <button class="next-btn" onclick="nextStage(5)">
+        Open The Final Surprise 💌
+    </button>
+
+</div>
+
+
+<!-- ================================
+     FINAL STAGE
+================================ -->
+
+<div class="stage" id="finalStage">
+
+    <div class="stage-icon">❤️</div>
+
+    <h2 class="final-title">
+        Happy Girlfriend's Day
+    </h2>
+
+    <p class="final-message">
+
+        To the beautiful soul behind this screen...
+
+        <br><br>
+
+        I hope you always know how loved,
+        appreciated, admired, and cherished you are.
+
+        <br><br>
+
+        You deserve soft mornings,
+        genuine laughter,
+        passionate kisses,
+        beautiful memories,
+        and a love that makes your heart feel safe.
+
+        <br><br>
+
+        So today, and every day...
+
+        never forget that you are
+        <span class="highlight">extraordinary.</span>
+
+    </p>
+
+    <div class="signature">
+
+        With all the love,
+        <br><br>
+
+        ❤️ Someone who thinks you're unforgettable ❤️
+
+    </div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+/* ================================
+   START EXPERIENCE
+================================ */
+
+function startExperience() {
+
+    const nameInput =
+        document.getElementById("nameInput");
+
+    const name =
+        nameInput.value.trim();
+
+    if (name === "") {
+
+        nameInput.style.animation =
+            "shake 0.4s";
+
+        nameInput.placeholder =
+            "Please enter your name ❤️";
+
+        setTimeout(() => {
+
+            nameInput.style.animation = "";
+
+        }, 400);
+
+        return;
+
+    }
+
+    /* Insert name */
+
+    document.getElementById("herName")
+        .textContent = name;
+
+    /* Hide opening */
+
+    document.getElementById("opening")
+        .style.display = "none";
+
+    /* Show first stage */
+
+    document.getElementById("stage1")
+        .style.display = "block";
+
+    /* Start music */
+
+    const music =
+        document.getElementById("music");
+
+    music.volume = 0.35;
+
+    music.play().then(() => {
+
+        document.getElementById("musicButton")
+            .textContent = "🎵";
+
+    }).catch(() => {
+
+        document.getElementById("musicButton")
+            .textContent = "🔇";
+
+    });
+
+}
+
+
+/* ================================
+   NEXT STAGE
+================================ */
+
+function nextStage(stageNumber) {
+
+    /* Hide all stages */
+
+    document.querySelectorAll(".stage")
+        .forEach(stage => {
+
+            stage.style.display = "none";
+
+        });
+
+
+    /* Show requested stage */
+
+    if (stageNumber === 5) {
+
+        document.getElementById("finalStage")
+            .style.display = "block";
+
+    } else {
+
+        document.getElementById("stage" + stageNumber)
+            .style.display = "block";
+
+    }
+
+    /* Scroll to top */
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+}
+
+
+/* ================================
+   MUSIC CONTROL
+================================ */
+
+function toggleMusic() {
+
+    const music =
+        document.getElementById("music");
+
+    const button =
+        document.getElementById("musicButton");
+
+
+    if (music.paused) {
+
+        music.play();
+
+        button.textContent = "🎵";
+
+    } else {
+
+        music.pause();
+
+        button.textContent = "🔇";
+
+    }
+
+}
+
+
+/* ================================
+   ENTER KEY
+================================ */
+
+document
+    .getElementById("nameInput")
+    .addEventListener("keypress", function(event) {
+
+        if (event.key === "Enter") {
+
+            startExperience();
+
+        }
+
+    });
+
+
+/* ================================
+   SHAKE ANIMATION
+================================ */
+
+const style =
+document.createElement("style");
+
+style.innerHTML = `
+
+@keyframes shake {
+
+    0%,100% {
+        transform: translateX(0);
+    }
+
+    25% {
+        transform: translateX(-8px);
+    }
+
+    75% {
+        transform: translateX(8px);
+    }
+
+}
+
+`;
+
+document.head.appendChild(style);
+
+</script>
+
+</body>
+</html>
+```
